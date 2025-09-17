@@ -1,0 +1,29 @@
+{% extends 'home.html' %}
+
+{% block title %} Os mais pedidos{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <h2 class="text-center">Confira os Queridinhos da Semana!</h2>
+
+    <div class="row">
+        {% for produto in produtos %}
+        <div class="cols-md-4">
+            <div class="card" style="width: 18rem;">
+                <img class="card-img-top" src="{{produto.imagem.url}}" alt="Imagem de capa do card">
+                <div class="card-body">
+                    <h5 class="card-title">{{produto.nome}}</h5>
+                    <p class="card-text">{{produto.descricao}}</p>
+                    <a href="#" class="btn btn-primary">Visitar</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <h3>Nenhum produto encontrado!</h3>
+        {% endfor %}
+    </div>
+</div>
+
+
+{% endblock %}
